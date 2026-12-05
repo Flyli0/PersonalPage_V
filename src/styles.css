@@ -146,3 +146,66 @@ a:focus-visible {
   background: var(--red);
   color: white;
 }
+
+.showtime-copy {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+
+.showtime-shine {
+  height: auto;
+  left: var(--shine-position);
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: -0.35em;
+  transform: translateX(-50%) scale(0.02);
+  transform-origin: center;
+  width: 0.8em;
+}
+
+.showtime-shine-start {
+  --shine-delay: 1650ms;
+  --shine-position: 37.8%;
+}
+
+.showtime-shine-m {
+  --shine-delay: 2400ms;
+  --shine-position: 84%;
+}
+
+.showtime-shine-t {
+  --shine-delay: 3150ms;
+  --shine-position: 18.4%;
+  top: 0.45em;
+}
+
+main.transition-idle .about-section-page .showtime-message.is-positioned .showtime-shine {
+  animation: showtime-shine-flash 750ms ease-out var(--shine-delay) both;
+}
+
+@keyframes showtime-shine-flash {
+  0%,
+  15% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.02);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.35);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.transition-idle .about-section-page .showtime-message.is-positioned .showtime-shine {
+    animation: none;
+    opacity: 0;
+  }
+}

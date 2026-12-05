@@ -88,10 +88,15 @@ describe('App', () => {
 
     await router.navigateByUrl('/about');
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain('About me');
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('About me');
+    expect(compiled.querySelector('.about-background img[src="starcopyRed.jpg"]')).toBeTruthy();
+    expect(compiled.querySelector('.about-background img[src="Hero2.png"]')).toBeTruthy();
+    expect(compiled.querySelector('.showtime-message')?.textContent).toBe("It's Showtime!");
 
     await router.navigateByUrl('/projects');
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain('Projects');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Projects');
+    expect(compiled.querySelector('.about-background')).toBeNull();
   });
 });

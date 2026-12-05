@@ -3,6 +3,47 @@
   min-height: 100vh;
 }
 
+:host:has(.about-section-page) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+:host:has(.about-section-page) main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+:host:has(.about-section-page) .site-footer {
+  display: none;
+}
+
+:host:has(.about-section-page) .site-header {
+  border-color: rgba(255, 255, 255, 0.35);
+  position: relative;
+}
+
+:host:has(.about-section-page) .site-header app-language-switcher {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  top: clamp(0.75rem, 2vh, 1.25rem);
+  z-index: 10;
+}
+
+:host:has(.about-section-page) .wordmark,
+:host:has(.about-section-page) .site-nav a {
+  color: #fff;
+}
+
+:host:has(.about-section-page) .site-nav a:hover,
+:host:has(.about-section-page) .site-nav a:focus-visible,
+:host:has(.about-section-page) .site-nav a.is-active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
 :host:has(.wordmark.home-active) .site-header,
 :host:has(.wordmark.home-active) .site-footer {
   display: none;
@@ -111,6 +152,24 @@ main {
 
   .site-nav a {
     font-size: 0.67rem;
+  }
+
+  :host:has(.about-section-page) .site-header {
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  :host:has(.about-section-page) .site-nav {
+    flex-basis: 100%;
+    gap: 0.3rem 0.6rem;
+    justify-content: flex-start;
+  }
+
+  :host:has(.about-section-page) .site-nav a {
+    font-size: 0.62rem;
   }
 }
 

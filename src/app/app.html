@@ -23,7 +23,7 @@
   </nav>
 </header>
 
-<main>
+<main [class.transition-idle]="transitionState() === 'idle'">
   <router-outlet />
 </main>
 

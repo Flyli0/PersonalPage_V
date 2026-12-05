@@ -1,4 +1,16 @@
-<section class="section-page page-shell" aria-labelledby="section-title">
+@if (isAbout) {
+  <div class="background-image about-background" aria-hidden="true">
+    <img class="background-pattern" src="starcopyRed.jpg" alt="" />
+    <div class="background-image-overlay about-background-overlay"></div>
+    <img class="background-character" src="Hero2.png" alt="" />
+  </div>
+}
+
+<section
+  class="section-page page-shell"
+  [class.about-section-page]="isAbout"
+  aria-labelledby="section-title"
+>
   <a class="back-link" routerLink="/">{{ messages().backToHome }}</a>
 
   <header class="section-page-heading">
@@ -24,4 +36,12 @@
       }
     </div>
   </div>
+
+  @if (isAbout) {
+    <p
+      #showtimeMessage
+      class="showtime-message"
+      [class.is-positioned]="showtimePositioned()"
+    ><span class="showtime-copy">It's Showtime!<img class="showtime-shine showtime-shine-start" src="shine2.png" alt="" aria-hidden="true" /><img class="showtime-shine showtime-shine-m" src="shine2.png" alt="" aria-hidden="true" /><img class="showtime-shine showtime-shine-t" src="shine2.png" alt="" aria-hidden="true" /></span></p>
+  }
 </section>
