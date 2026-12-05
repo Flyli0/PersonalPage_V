@@ -63,6 +63,25 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('la');
   });
 
+  it('should wait for the expanding circle before navigating', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLAnchorElement>('.home-navigation-link[href="/about"]')?.click();
+    fixture.detectChanges();
+    expect(router.url).toBe('/');
+    expect(compiled.querySelector('.page-transition-circle')).toBeTruthy();
+
+    await new Promise((resolve) => setTimeout(resolve, 750));
+    fixture.detectChanges();
+    expect(router.url).toBe('/about');
+    expect(compiled.querySelector('.page-transition-black-screen')).toBeTruthy();
+    fixture.destroy();
+  });
+
   it('should update the reusable section template when navigating between sections', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);

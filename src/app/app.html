@@ -31,3 +31,67 @@
   <span>{{ messages().footerCv }}</span>
   <span>{{ messages().footerTagline }}</span>
 </footer>
+
+@if (transitionState() === 'expanding') {
+  <div class="page-transition-overlay" aria-hidden="true">
+    <div
+      class="page-transition-circle"
+      [style.left.px]="transitionOrigin().x"
+      [style.top.px]="transitionOrigin().y"
+    ></div>
+  </div>
+} @else if (transitionState() === 'loading') {
+  <div class="page-transition-overlay" aria-hidden="true">
+    <div class="page-transition-black-screen"></div>
+    <img class="page-transition-loader" src="/loading.gif" alt="">
+  </div>
+} @else if (transitionState() === 'revealing') {
+  <div class="page-transition-overlay" aria-hidden="true">
+    <svg
+      class="page-transition-reveal"
+      [attr.viewBox]="viewBox()"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <mask
+          id="page-transition-mask"
+          maskUnits="userSpaceOnUse"
+          maskContentUnits="userSpaceOnUse"
+        >
+          <rect [attr.width]="viewport().width" [attr.height]="viewport().height" fill="white" />
+          @for (circle of revealCircles(); track circle.id) {
+            <circle
+              class="page-transition-hole"
+              [attr.cx]="circle.x"
+              [attr.cy]="circle.y"
+              r="0"
+              fill="black"
+              [style.--reveal-radius]="circle.radius + 'px'"
+              [style.animation-delay.ms]="circle.delay"
+            />
+          }
+        </mask>
+      </defs>
+      <rect
+        class="page-transition-reveal-screen"
+        [attr.width]="viewport().width"
+        [attr.height]="viewport().height"
+        fill="black"
+        mask="url(#page-transition-mask)"
+      />
+      @for (circle of revealCircles(); track circle.id) {
+        <circle
+          class="page-transition-red-circle"
+          [attr.cx]="circle.x"
+          [attr.cy]="circle.y"
+          r="0"
+          fill="none"
+          stroke="#d71920"
+          stroke-width="10"
+          [style.--reveal-radius]="circle.radius + 'px'"
+          [style.animation-delay.ms]="circle.delay"
+        />
+      }
+    </svg>
+  </div>
+}
