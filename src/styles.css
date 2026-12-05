@@ -181,6 +181,37 @@ a:focus-visible {
   top: 0.45em;
 }
 
+app-home .home-navigation-link:nth-child(1) .home-navigation-word:first-child > span:nth-child(2) {
+  font-size: 1.5em;
+}
+
+app-home .home-navigation-link:nth-child(1) .home-navigation-word:first-child > span:nth-child(5),
+app-home .home-navigation-link:nth-child(3) .home-navigation-word:first-child > span:nth-child(7) {
+  color: #080808;
+  -webkit-text-fill-color: #080808;
+  -webkit-text-stroke: 10px #fff;
+}
+
+app-home .home-navigation-link:nth-child(2) .home-navigation-word:first-child > span:nth-child(3) {
+  font-size: 0.5em;
+}
+
+app-home .home-navigation-link:nth-child(2) .home-navigation-word:first-child > span:nth-child(5) {
+  font-size: 1.25em;
+}
+
+app-home .home-navigation-link:nth-child(3) .home-navigation-word:first-child > span:nth-child(3) {
+  font-size: 1.25em;
+}
+
+app-home .home-navigation-link:nth-child(3) .home-navigation-word:first-child > span:nth-child(6) {
+  font-size: 0.5em;
+}
+
+app-home .home-navigation-link:nth-child(4) .home-navigation-word:first-child > span:nth-child(4) {
+  font-size: 0.75em;
+}
+
 main.transition-idle .about-section-page .showtime-message.is-positioned .showtime-shine {
   animation: showtime-shine-flash 750ms ease-out var(--shine-delay) both;
 }
