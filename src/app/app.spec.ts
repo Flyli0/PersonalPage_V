@@ -37,6 +37,32 @@ describe('App', () => {
     }
   });
 
+  it('should switch home and profile content between languages', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const kazakhButton = compiled.querySelector<HTMLButtonElement>(
+      '.home-language-switcher [data-language="kz"]'
+    );
+    kazakhButton?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.home-navigation-link[href="/about"]')?.getAttribute('aria-label'))
+      .toBe('Мен туралы');
+    expect(document.documentElement.lang).toBe('kk');
+
+    await router.navigateByUrl('/about');
+    fixture.detectChanges();
+    expect(compiled.querySelector('h1')?.textContent).toContain('Мен туралы');
+
+    compiled.querySelector<HTMLButtonElement>('.site-header [data-language="lat"]')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('h1')?.textContent).toContain('De me');
+    expect(document.documentElement.lang).toBe('la');
+  });
+
   it('should update the reusable section template when navigating between sections', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);

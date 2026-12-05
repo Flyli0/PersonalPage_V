@@ -1,0 +1,37 @@
+:host {
+  display: block;
+}
+
+.language-switcher {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.language-switcher button {
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  min-width: 2.45rem;
+  padding: 0.45rem 0.55rem;
+  text-transform: uppercase;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.language-switcher button:hover,
+.language-switcher button:focus-visible,
+.language-switcher button.is-active {
+  background: rgb(254, 255, 189);
+  border-color: #080808;
+  color: #080808;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-switcher button {
+    transition: none;
+  }
+}

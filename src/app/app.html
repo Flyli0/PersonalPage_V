@@ -1,13 +1,15 @@
 <header class="site-header">
+  <app-language-switcher />
+
   <a
     class="wordmark"
     routerLink="/"
     routerLinkActive="home-active"
     [routerLinkActiveOptions]="{ exact: true }"
-    aria-label="home"
+    [attr.aria-label]="messages().mainLinks.home"
   >PERSONAL</a>
 
-  <nav class="site-nav" aria-label="Main navigation">
+  <nav class="site-nav" [attr.aria-label]="messages().mainNavigation">
     @for (link of navigationLinks; track link.path) {
       <a
         [routerLink]="link.path"
@@ -15,7 +17,7 @@
         [routerLinkActiveOptions]="{ exact: link.path === '/' }"
         ariaCurrentWhenActive="page"
       >
-        {{ link.label }}
+        {{ messages().mainLinks[link.key] }}
       </a>
     }
   </nav>
@@ -26,6 +28,6 @@
 </main>
 
 <footer class="site-footer">
-  <span>PERSONAL CV</span>
-  <span>Personal portfolio template</span>
+  <span>{{ messages().footerCv }}</span>
+  <span>{{ messages().footerTagline }}</span>
 </footer>

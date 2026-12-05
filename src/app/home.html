@@ -5,10 +5,11 @@
   <div class="background-image-divider"></div>
 </div>
 
-<section class="home-screen" aria-label="Portfolio home">
-  <h1 class="visually-hidden">Personal portfolio</h1>
-  <nav class="home-navigation" aria-label="Portfolio sections">
-    @for (link of navigationLinks; track link.path) {
+<section class="home-screen" [attr.aria-label]="messages().homeRegion">
+  <app-language-switcher class="home-language-switcher" />
+  <h1 class="visually-hidden">{{ messages().homeTitle }}</h1>
+  <nav class="home-navigation" [attr.aria-label]="messages().homeNavigation">
+    @for (link of navigationLinks(); track link.path) {
       <a
         class="home-navigation-link"
         [routerLink]="link.path"

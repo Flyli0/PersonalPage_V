@@ -1,0 +1,17 @@
+<nav
+  class="language-switcher"
+  [attr.aria-label]="languageService.messages().languageSelector"
+>
+  @for (option of options; track option.code) {
+    <button
+      type="button"
+      [attr.aria-label]="languageService.messages().languageNames[option.code]"
+      [attr.aria-pressed]="languageService.currentLanguage() === option.code"
+      [attr.data-language]="option.code"
+      [class.is-active]="languageService.currentLanguage() === option.code"
+      (click)="languageService.setLanguage(option.code)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</nav>
