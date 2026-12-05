@@ -1,6 +1,7 @@
 <div class="background-image" aria-hidden="true">
-  <img src="starcopy.jpg" alt="" />
+  <img class="background-pattern" src="starcopy.jpg" alt="" />
   <div class="background-image-overlay"></div>
+  <img class="background-character" src="BackCharacter.png" alt="" />
   <div class="background-image-divider"></div>
 </div>
 
@@ -14,8 +15,34 @@
         routerLinkActive="is-active"
         [routerLinkActiveOptions]="{ exact: true }"
         ariaCurrentWhenActive="page"
+        [attr.aria-label]="link.label"
       >
-        <span>{{ link.label }}</span>
+        <span class="home-navigation-outline" aria-hidden="true">
+          <span class="home-navigation-label">
+            @for (word of link.words; track $index) {
+              <span class="home-navigation-word">
+                @for (letter of word; track $index) {
+                  <span
+                    [class.nav-letter-times]="letter.font === 'times'"
+                    [class.nav-letter-avant-garde]="letter.font === 'avant-garde'"
+                  >{{ letter.character }}</span>
+                }
+              </span>
+            }
+          </span>
+        </span>
+        <span class="home-navigation-label home-navigation-foreground">
+          @for (word of link.words; track $index) {
+            <span class="home-navigation-word">
+              @for (letter of word; track $index) {
+                <span
+                  [class.nav-letter-times]="letter.font === 'times'"
+                  [class.nav-letter-avant-garde]="letter.font === 'avant-garde'"
+                >{{ letter.character }}</span>
+              }
+            </span>
+          }
+        </span>
       </a>
     }
   </nav>

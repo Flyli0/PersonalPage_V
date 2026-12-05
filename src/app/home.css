@@ -11,67 +11,106 @@
   align-items: center;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.15rem, 0.6vh, 0.4rem);
+  gap: clamp(0.075rem, 0.3vh, 0.2rem);
   max-width: 90vw;
 }
 
 .home-navigation-link {
   align-items: center;
-  background: #080808;
+  background: transparent;
   color: #fff;
   display: flex;
   font-family: 'Cooper Black', 'Cooper Black Std', Georgia, serif;
-  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-size: clamp(1.69rem, 3.38vw, 2.2815rem);
+  font-weight: 900;
   justify-content: center;
-  max-width: 86vw;
-  min-height: clamp(2.5rem, 7vh, 3.2rem);
-  padding: 0.45rem 1.25rem;
+  max-width: 90vw;
+  min-height: clamp(4.225rem, 11.83vh, 5.408rem);
+  padding: 0.76rem 2.1125rem;
+  position: relative;
+  paint-order: stroke fill;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color 160ms ease, filter 160ms ease;
+  -webkit-text-fill-color: #fff;
+  -webkit-text-stroke: 3px #080808;
+  transition: filter 160ms ease;
+}
+
+.home-navigation-outline {
+  align-items: center;
+  color: #080808;
+  display: flex;
+  font-family: 'Kostas Bartsokas', 'Bowlby One SC', 'Cooper Black', Impact, sans-serif;
+  font-weight: bold;
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  transform: scale(1);
+  -webkit-text-fill-color: #080808;
+  -webkit-text-stroke: 15px #080808;
+  z-index: 0;
+}
+
+.home-navigation-outline .nav-letter-times,
+.home-navigation-outline .nav-letter-avant-garde {
+  font-family: inherit;
+}
+
+.home-navigation-label {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.15em;
+  justify-content: center;
+  row-gap: 0.3em;
+}
+
+.home-navigation-foreground {
+  position: relative;
+  z-index: 1;
+}
+
+.home-navigation-word {
+  white-space: nowrap;
+}
+
+.nav-letter-times {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.nav-letter-avant-garde {
+  font-family: 'ITC Avant Garde Gothic', 'Century Gothic', Arial, sans-serif;
 }
 
 .home-navigation-link:focus-visible,
 .home-navigation-link:hover {
-  background: var(--red-dark);
-  filter: brightness(1.15);
+  filter: drop-shadow(0 0 5px #fff);
 }
 
 .home-navigation-link:nth-child(1) {
-  clip-path: polygon(3% 0, 100% 0, 95% 100%, 0 100%);
   transform: translateX(-8%);
-  width: min(11rem, 78vw);
 }
 
 .home-navigation-link:nth-child(2) {
-  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
   transform: translateX(6%);
-  width: min(8.5rem, 68vw);
 }
 
 .home-navigation-link:nth-child(3) {
-  clip-path: polygon(0 0, 96% 0, 100% 100%, 5% 100%);
   transform: translateX(-4%);
-  width: min(11.5rem, 80vw);
 }
 
 .home-navigation-link:nth-child(4) {
-  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
   transform: translateX(5%);
-  width: min(10rem, 76vw);
 }
 
 .home-navigation-link:nth-child(5) {
-  clip-path: polygon(2% 0, 100% 0, 96% 100%, 0 100%);
   transform: translateX(-7%);
-  width: min(16rem, 86vw);
 }
 
 .home-navigation-link:nth-child(6) {
-  clip-path: polygon(0 0, 94% 0, 100% 100%, 5% 100%);
   transform: translateX(2%);
-  width: min(12rem, 80vw);
 }
 
 @media (prefers-reduced-motion: reduce) {

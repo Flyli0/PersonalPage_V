@@ -25,7 +25,16 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.home-navigation')).toBeTruthy();
     expect(compiled.querySelectorAll('.home-navigation-link')).toHaveLength(6);
-    expect(compiled.querySelector('.home-navigation-link[href="/about"]')?.textContent).toContain('About Me');
+    const aboutLink = compiled.querySelector('.home-navigation-link[href="/about"]');
+    expect(aboutLink?.getAttribute('aria-label')).toBe('About Me');
+
+    for (const word of compiled.querySelectorAll('.home-navigation-foreground .home-navigation-word')) {
+      const letterCount = word.textContent?.length ?? 0;
+      const alternateFontLetters = word.querySelectorAll(
+        '.nav-letter-times, .nav-letter-avant-garde'
+      );
+      expect(alternateFontLetters).toHaveLength(Math.min(3, letterCount));
+    }
   });
 
   it('should update the reusable section template when navigating between sections', async () => {

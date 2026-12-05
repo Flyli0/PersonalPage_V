@@ -56,12 +56,19 @@ app-home {
   width: 100%;
 }
 
+.background-character {
+  inset: 0;
+  object-position: center center;
+  position: absolute;
+  z-index: 1;
+}
+
 .background-image-overlay {
   background: var(--red);
   clip-path: polygon(
     0 0,
-    calc(50% + 28.87vh) 0,
-    calc(50% - 28.87vh) 100%,
+    calc(50% + 12.5vh) 0,
+    calc(50% - 12.5vh) 100%,
     0 100%
   );
   inset: 0;
@@ -75,8 +82,9 @@ app-home {
   left: 50%;
   pointer-events: none;
   top: 50%;
-  transform: translate(-50%, -50%) rotate(30deg);
-  width: 2px;
+  transform: translate(-50%, -50%) rotate(15deg);
+  width: 15px;
+  z-index: 2;
 }
 
 .hero .eyebrow {
