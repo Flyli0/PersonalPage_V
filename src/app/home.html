@@ -1,50 +1,22 @@
-<section class="hero page-shell" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-mark"></span> PERSONAL PORTFOLIO</p>
-    <p class="hero-kicker">HELLO, I'M</p>
-    <h1 id="hero-title">Your<br /><span>Name</span></h1>
-    <p class="hero-role">[Your professional title]</p>
-    <p class="hero-intro">
-      Add a short introduction about yourself, what you do, and the kind of opportunities or work
-      you are interested in.
-    </p>
-    <div class="hero-actions">
-      <a class="button button-primary" routerLink="/about">More about me <span aria-hidden="true">↗</span></a>
-      <a class="text-link" routerLink="/projects">Explore projects <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
+<div class="background-image" aria-hidden="true">
+  <img src="starcopy.jpg" alt="" />
+  <div class="background-image-overlay"></div>
+  <div class="background-image-divider"></div>
+</div>
 
-  <aside class="identity-card" aria-label="Profile details template">
-    <div class="portrait-placeholder" aria-hidden="true">
-      <span>YN</span>
-    </div>
-    <p class="identity-name">Your Name</p>
-    <p class="identity-role">[Professional title]</p>
-    <div class="identity-divider"></div>
-    <p class="identity-note"><span>LOCATION</span>[City, Country]</p>
-    <p class="identity-note"><span>STATUS</span>[Open to opportunities]</p>
-  </aside>
-</section>
-
-<section class="section-index page-shell" aria-labelledby="index-title">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow"><span class="eyebrow-mark"></span> YOUR STORY, IN BRIEF</p>
-      <h2 id="index-title">Explore the <span>profile</span></h2>
-    </div>
-    <p class="section-heading-note">Choose a section to add your details and make this portfolio yours.</p>
-  </div>
-
-  <div class="section-grid">
-    @for (section of sections; track section.number) {
-      <a class="section-card" [routerLink]="section.path">
-        <span class="section-number">{{ section.number }}</span>
-        <span class="section-card-content">
-          <strong>{{ section.title }}</strong>
-          <span>{{ section.detail }}</span>
-        </span>
-        <span class="section-arrow" aria-hidden="true">↗</span>
+<section class="home-screen" aria-label="Portfolio home">
+  <h1 class="visually-hidden">Personal portfolio</h1>
+  <nav class="home-navigation" aria-label="Portfolio sections">
+    @for (link of navigationLinks; track link.path) {
+      <a
+        class="home-navigation-link"
+        [routerLink]="link.path"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        <span>{{ link.label }}</span>
       </a>
     }
-  </div>
+  </nav>
 </section>

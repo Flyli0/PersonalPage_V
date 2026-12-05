@@ -3,6 +3,15 @@
   min-height: 100vh;
 }
 
+:host:has(.wordmark.home-active) .site-header,
+:host:has(.wordmark.home-active) .site-footer {
+  display: none;
+}
+
+:host:has(.wordmark.home-active) main {
+  min-height: 100vh;
+}
+
 .site-header {
   align-items: center;
   border-bottom: 1px solid var(--line);

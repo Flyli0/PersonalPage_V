@@ -34,6 +34,60 @@ body {
   min-height: 100vh;
 }
 
+app-home {
+  display: block;
+  isolation: isolate;
+  position: relative;
+}
+
+.background-image {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+
+.background-image img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+}
+
+.background-image-overlay {
+  background: var(--red);
+  clip-path: polygon(
+    0 0,
+    calc(50% + 28.87vh) 0,
+    calc(50% - 28.87vh) 100%,
+    0 100%
+  );
+  inset: 0;
+  position: absolute;
+}
+
+.background-image-divider {
+  background: #fff;
+  position: absolute;
+  height: 120vh;
+  left: 50%;
+  pointer-events: none;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(30deg);
+  width: 2px;
+}
+
+.hero .eyebrow {
+  color: #fff;
+}
+
+.hero h1 span {
+  color: #fff;
+  text-shadow: 4px 3px 0 var(--ink);
+}
+
 button,
 a {
   font: inherit;
@@ -49,6 +103,16 @@ a:focus-visible {
   max-width: 1440px;
   padding-left: clamp(1.25rem, 8vw, 8rem);
   padding-right: clamp(1.25rem, 8vw, 8rem);
+}
+
+.visually-hidden {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .eyebrow {

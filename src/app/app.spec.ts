@@ -17,14 +17,15 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the home page and profile section links', async () => {
+  it('should render the home navigation and all profile section links', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/');
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('YourName');
-    expect(compiled.querySelector('a[routerLink="/about"]')).toBeTruthy();
+    expect(compiled.querySelector('.home-navigation')).toBeTruthy();
+    expect(compiled.querySelectorAll('.home-navigation-link')).toHaveLength(6);
+    expect(compiled.querySelector('.home-navigation-link[href="/about"]')?.textContent).toContain('About Me');
   });
 
   it('should update the reusable section template when navigating between sections', async () => {

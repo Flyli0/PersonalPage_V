@@ -1,5 +1,11 @@
 <header class="site-header">
-  <a class="wordmark" routerLink="/" aria-label="Persona home">PERSONA<span> / CV</span></a>
+  <a
+    class="wordmark"
+    routerLink="/"
+    routerLinkActive="home-active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    aria-label="home"
+  >PERSONAL</a>
 
   <nav class="site-nav" aria-label="Main navigation">
     @for (link of navigationLinks; track link.path) {
@@ -20,6 +26,6 @@
 </main>
 
 <footer class="site-footer">
-  <span>PERSONA / CV</span>
+  <span>PERSONAL CV</span>
   <span>Personal portfolio template</span>
 </footer>
