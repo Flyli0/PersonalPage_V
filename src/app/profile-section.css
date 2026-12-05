@@ -1,0 +1,120 @@
+.section-page {
+  padding-bottom: 6rem;
+  padding-top: 3rem;
+}
+
+.back-link {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+  text-transform: uppercase;
+}
+
+.section-page-heading {
+  margin: clamp(3rem, 8vw, 6rem) 0 3rem;
+}
+
+.section-page-heading h1 {
+  font-family: var(--display-font);
+  font-size: clamp(3.75rem, 9vw, 7.5rem);
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  margin: 0.8rem 0 0;
+  text-transform: uppercase;
+}
+
+.section-page-heading h1 span {
+  color: var(--red);
+}
+
+.section-summary {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 1rem 0 0;
+  max-width: 560px;
+}
+
+.section-page-layout {
+  display: grid;
+  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1.3fr);
+}
+
+.section-prompt {
+  align-self: start;
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 200px;
+  overflow: hidden;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.prompt-label,
+.field-label {
+  color: var(--gold);
+  font-family: var(--mono-font);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+}
+
+.section-prompt p {
+  font-size: 0.87rem;
+  line-height: 1.8;
+  margin: 1rem 0 0;
+  max-width: 300px;
+  position: relative;
+  z-index: 1;
+}
+
+.prompt-mark {
+  bottom: -3.4rem;
+  color: var(--red);
+  font-size: 9rem;
+  line-height: 1;
+  position: absolute;
+  right: -0.5rem;
+}
+
+.profile-fields {
+  border-top: 1px solid var(--line);
+}
+
+.profile-field {
+  border-bottom: 1px solid var(--line);
+  padding: 1.2rem 0;
+}
+
+.profile-field p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0.55rem 0 0;
+}
+
+.field-edit {
+  color: var(--muted);
+  display: flex;
+  font-family: var(--mono-font);
+  font-size: 0.58rem;
+  justify-content: space-between;
+  letter-spacing: 0.08em;
+  margin-top: 0.75rem;
+}
+
+.field-edit span {
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .section-page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .section-prompt {
+    min-height: 160px;
+  }
+}

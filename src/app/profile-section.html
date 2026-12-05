@@ -1,0 +1,27 @@
+<section class="section-page page-shell" aria-labelledby="section-title">
+  <a class="back-link" routerLink="/">← Back to home</a>
+
+  <header class="section-page-heading">
+    <p class="eyebrow"><span class="eyebrow-mark"></span> PROFILE SECTION / {{ content.number }}</p>
+    <h1 id="section-title">{{ content.title }}<span>.</span></h1>
+    <p class="section-summary">{{ content.summary }}</p>
+  </header>
+
+  <div class="section-page-layout">
+    <aside class="section-prompt">
+      <span class="prompt-label">CONTENT NOTE</span>
+      <p>{{ content.prompt }}</p>
+      <span class="prompt-mark" aria-hidden="true">✳</span>
+    </aside>
+
+    <div class="profile-fields">
+      @for (card of content.cards; track card.label) {
+        <article class="profile-field">
+          <span class="field-label">{{ card.label }}</span>
+          <p>{{ card.placeholder }}</p>
+          <span class="field-edit" aria-hidden="true">ADD DETAILS <span>+</span></span>
+        </article>
+      }
+    </div>
+  </div>
+</section>

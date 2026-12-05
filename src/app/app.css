@@ -1,0 +1,108 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.site-header {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1440px;
+  min-height: 82px;
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+}
+
+.wordmark {
+  color: var(--ink);
+  font-family: var(--display-font);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark span {
+  color: var(--red);
+}
+
+.site-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.65rem, 1.8vw, 1.6rem);
+  justify-content: flex-end;
+}
+
+.site-nav a {
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 0 0.45rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a.is-active {
+  border-color: var(--red);
+  color: var(--ink);
+}
+
+main {
+  min-height: calc(100vh - 145px);
+}
+
+.site-footer {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  display: flex;
+  font-size: 0.68rem;
+  justify-content: space-between;
+  letter-spacing: 0.12em;
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 1.2rem clamp(1.25rem, 5vw, 5rem);
+  text-transform: uppercase;
+}
+
+.site-footer span:first-child {
+  color: var(--red);
+  font-weight: 850;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    padding-top: 1.25rem;
+  }
+
+  .site-nav {
+    justify-content: flex-start;
+    gap: 0.45rem 1rem;
+  }
+
+  .site-nav a {
+    font-size: 0.67rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
