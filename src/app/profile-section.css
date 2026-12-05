@@ -87,36 +87,42 @@
   margin: 5rem 0 0;
   text-align: center;
   transform: rotate(4deg);
-  -webkit-text-stroke: 1px #000;
+  -webkit-text-stroke: 3px #000000;
   white-space: nowrap;
   width: 100%;
 }
 
-:host-context(main.transition-idle) .about-section-page .showtime-message.is-positioned {
-  animation: about-showtime-stamp 1200ms linear 400ms both;
+:host-context(main.transition-idle) .about-section-page .showtime-message {
+  animation: about-showtime-shine 1200ms ease-in-out 400ms both;
 }
 
-@keyframes about-showtime-stamp {
+@keyframes about-showtime-shine {
   0% {
     opacity: 0;
-    transform: translate(var(--stamp-x), var(--stamp-y)) scale(1.25) rotate(14deg);
-    animation-timing-function: ease-in;
+    transform: scale(1) rotate(4deg);
+    color: var(--gold);
+    -webkit-text-stroke: 1px #000000;
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.27) rotate(4deg);
+    color: var(--gold);
+    -webkit-text-stroke: 1px #000000;
   }
 
   70% {
     opacity: 1;
-    transform: translate(var(--stamp-x), var(--stamp-y)) scale(1.75) rotate(7deg);
-  }
-
-  86% {
-    opacity: 1;
-    transform: translate(var(--stamp-x), var(--stamp-y)) scale(1.75) rotate(7deg);
-    animation-timing-function: ease-out;
+    transform: scale(1.27) rotate(4deg);
+    color: #ffd063;
+    -webkit-text-stroke: 3px #ffefa8;
   }
 
   100% {
     opacity: 1;
-    transform: translate(0, 0) scale(1) rotate(4deg);
+    transform: scale(1) rotate(4deg);
+    color: var(--gold);
+    -webkit-text-stroke: 2px var(--gold);
   }
 }
 
@@ -353,7 +359,7 @@
   :host-context(main.transition-idle) .about-background .background-character,
   :host-context(main.transition-idle) .about-section-page .section-prompt,
   :host-context(main.transition-idle) .about-section-page .profile-field,
-  :host-context(main.transition-idle) .about-section-page .showtime-message.is-positioned {
+  :host-context(main.transition-idle) .about-section-page .showtime-message {
     animation: none;
     opacity: 1;
   }

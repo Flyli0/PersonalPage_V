@@ -212,7 +212,7 @@ app-home .home-navigation-link:nth-child(4) .home-navigation-word:first-child > 
   font-size: 0.75em;
 }
 
-main.transition-idle .about-section-page .showtime-message.is-positioned .showtime-shine {
+main.transition-idle .about-section-page .showtime-message .showtime-shine {
   animation: showtime-shine-flash 750ms ease-out var(--shine-delay) both;
 }
 
@@ -235,7 +235,7 @@ main.transition-idle .about-section-page .showtime-message.is-positioned .showti
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main.transition-idle .about-section-page .showtime-message.is-positioned .showtime-shine {
+  main.transition-idle .about-section-page .showtime-message .showtime-shine {
     animation: none;
     opacity: 0;
   }
