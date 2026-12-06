@@ -6,7 +6,8 @@
   position: relative;
 }
 
-:host:has(.about-section-page) {
+:host:has(.about-section-page),
+:host:has(.showcase-section-page) {
   height: 100%;
   min-height: 0;
 }

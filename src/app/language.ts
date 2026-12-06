@@ -31,6 +31,7 @@ export type SectionKey =
 export interface SectionCard {
   label: string;
   placeholder: string;
+  url?: string;
 }
 
 export interface SectionContent {
@@ -100,14 +101,14 @@ export const TRANSLATIONS = {
         number: '01',
         title: 'Обо мне',
         summary: 'Краткое представление и профессиональный опыт.',
-        prompt: 'Кратко представьте себя. Расскажите об интересах, подходе к работе и целях.',
+        prompt: 'Меня зовут Кирилл. Я люблю играть в волейбол, рисовать и программировать. Я хочу попробовать себя в разных направлениях IT, поэтому стараюсь выбирать разные дисциплины по выбору в университете. Мой главный принцип — никогда не сдаваться!',
         cards: [
-          { label: 'ВВЕДЕНИЕ', placeholder: '[Добавьте краткое представление о себе]' },
+          { label: 'ВВЕДЕНИЕ', placeholder: 'Я студент и хочу работать в сфере IT и зарабатывать много денег.' },
           {
             label: 'ПРОФЕССИОНАЛЬНЫЙ ОПЫТ',
-            placeholder: '[Добавьте сведения об опыте и профессиональном пути]'
+            placeholder: 'У меня пока нет опыта работы, но я хочу его получить.'
           },
-          { label: 'ТЕКУЩИЕ ЦЕЛИ', placeholder: '[Чему вы учитесь или над чем работаете сейчас?]' }
+          { label: 'ТЕКУЩИЕ ЦЕЛИ', placeholder: 'Я хочу учиться и пробовать себя в как можно большем количестве сфер IT.' }
         ]
       },
       skills: {
@@ -127,9 +128,9 @@ export const TRANSLATIONS = {
         summary: 'Обучение, курсы и важные академические достижения.',
         prompt: 'Перечислите образование в обратном хронологическом порядке и укажите важные предметы или курсы.',
         cards: [
-          { label: 'УЧЕБНОЕ ЗАВЕДЕНИЕ', placeholder: '[Добавьте школу, колледж или университет]' },
-          { label: 'ПРОГРАММА / СТЕПЕНЬ', placeholder: '[Добавьте программу или квалификацию]' },
-          { label: 'ДАТЫ И ПОДРОБНОСТИ', placeholder: '[Добавьте даты и важные учебные курсы]' }
+          { label: 'ШКОЛЬНОЕ ОБРАЗОВАНИЕ', placeholder: 'Лицей с углублённым изучением физики и математики' },
+          { label: 'УНИВЕРСИТЕТ', placeholder: '3-й курс бакалавриата по специальности «Информационные системы» в KBTU' },
+          { label: 'ПРОЧИЕ КУРСЫ', placeholder: "Cisco Netacad: Основы кибербезопасности, 'Huawei HCIA computing V3.0', 'Cisco netacad Networking '" }
         ]
       },
       experience: {
@@ -149,9 +150,10 @@ export const TRANSLATIONS = {
         summary: 'Избранные работы, описание проектов и технологии.',
         prompt: 'Укажите проекты, в которых вы участвовали. Добавьте свою роль и фактически использованные технологии.',
         cards: [
-          { label: 'НАЗВАНИЕ ПРОЕКТА', placeholder: '[Добавьте название и краткое описание проекта]' },
-          { label: 'ВАШ ВКЛАД', placeholder: '[Опишите свою роль]' },
-          { label: 'ТЕХНОЛОГИИ И ССЫЛКИ', placeholder: '[Добавьте технологии и ссылки на проекты]' }
+          { label: 'RSA and Digital Signatures', placeholder: 'Реализовано с нуля.', url: 'https://github.com/Flyli0/RSA-and-Signatures' },
+          { label: 'University system on Java', placeholder: 'Очень крутое ООП.', url: 'https://github.com/Flyli0/OOP_final_Project' },
+          { label: 'Hashing Algorithms', placeholder: 'Реализовано с нуля.', url: 'https://github.com/Flyli0/Hashing' },
+          { label: 'Algorithms and Data Structures', placeholder: '', url: 'https://github.com/Flyli0/ADS' }
         ]
       },
       contact: {
@@ -207,11 +209,11 @@ export const TRANSLATIONS = {
         number: '01',
         title: 'Мен туралы',
         summary: 'Өзіңіз туралы қысқаша таныстыру және кәсіби тәжірибе.',
-        prompt: 'Өзіңізді қысқаша таныстырыңыз. Қызығушылықтарыңыз, жұмыс тәсіліңіз және мақсаттарыңыз туралы айтыңыз.',
+        prompt: 'Менің атым — Кирилл. Волейбол ойнағанды, сурет салғанды және бағдарламалағанды ұнатамын. IT саласының әртүрлі бағыттарын байқап көргім келеді, сондықтан университетте әртүрлі таңдау пәндерін таңдауға тырысамын. Негізгі ұстанымым — ешқашан берілмеу!',
         cards: [
-          { label: 'КІРІСПЕ', placeholder: '[Өзіңіз туралы қысқаша мәлімет қосыңыз]' },
-          { label: 'КӘСІБИ ТӘЖІРИБЕ', placeholder: '[Тиісті тәжірибе мен кәсіби жолыңызды қосыңыз]' },
-          { label: 'ҚАЗІРГІ МАҚСАТТАР', placeholder: '[Қазір нені үйреніп жүрсіз немесе немен айналысасыз?]' }
+          { label: 'КІРІСПЕ', placeholder: 'Мен студентпін, IT саласында жұмыс істеп, көп ақша тапқым келеді.' },
+          { label: 'КӘСІБИ ТӘЖІРИБЕ', placeholder: 'Әзірге жұмыс тәжірибем жоқ, бірақ оны жинағым келеді.' },
+          { label: 'ҚАЗІРГІ МАҚСАТТАР', placeholder: 'IT саласының мүмкіндігінше көп бағытын оқып, байқап көргім келеді.' }
         ]
       },
       skills: {
@@ -231,9 +233,9 @@ export const TRANSLATIONS = {
         summary: 'Оқу, курстар және маңызды академиялық жетістіктер.',
         prompt: 'Біліміңізді соңғысынан бастап ретімен көрсетіп, маңызды пәндер мен курстарды қосыңыз.',
         cards: [
-          { label: 'ОҚУ ОРНЫ', placeholder: '[Мектепті, колледжді немесе университетті қосыңыз]' },
-          { label: 'БАҒДАРЛАМА / ДӘРЕЖЕ', placeholder: '[Бағдарлама немесе біліктілікті қосыңыз]' },
-          { label: 'КҮНДЕР МЕН МӘЛІМЕТТЕР', placeholder: '[Күндерді және маңызды оқу курстарын қосыңыз]' }
+          { label: 'МЕКТЕП БІЛІМІ', placeholder: 'Физика мен математикаға басымдық беретін лицей' },
+          { label: 'УНИВЕРСИТЕТ', placeholder: 'KBTU-да ақпараттық жүйелер мамандығы бойынша бакалавриаттың 3-курс студенті' },
+          { label: 'БАСҚА КУРСТАР', placeholder: "Cisco Netacad: Киберқауіпсіздік негіздері, 'Huawei HCIA computing V3.0', 'Cisco netacad Networking '" }
         ]
       },
       experience: {
@@ -253,9 +255,10 @@ export const TRANSLATIONS = {
         summary: 'Таңдалған жұмыстар, жоба сипаттамалары және технологиялар.',
         prompt: 'Өзіңіз қатысқан жобаларды көрсетіңіз. Рөліңіз бен нақты қолданылған технологияларды қосыңыз.',
         cards: [
-          { label: 'ЖОБА АТАУЫ', placeholder: '[Жоба атауы мен қысқаша сипаттамасын қосыңыз]' },
-          { label: 'СІЗДІҢ ҮЛЕСІҢІЗ', placeholder: '[Жобадағы рөліңізді сипаттаңыз]' },
-          { label: 'ТЕХНОЛОГИЯЛАР МЕН СІЛТЕМЕЛЕР', placeholder: '[Технологиялар мен жоба сілтемелерін қосыңыз]' }
+          { label: 'RSA and Digital Signatures', placeholder: 'Нөлден бастап жасалған.', url: 'https://github.com/Flyli0/RSA-and-Signatures' },
+          { label: 'University system on Java', placeholder: 'Объектіге бағытталған бағдарламалаудың керемет үлгісі.', url: 'https://github.com/Flyli0/OOP_final_Project' },
+          { label: 'Hashing Algorithms', placeholder: 'Нөлден бастап жасалған.', url: 'https://github.com/Flyli0/Hashing' },
+          { label: 'Algorithms and Data Structures', placeholder: '', url: 'https://github.com/Flyli0/ADS' }
         ]
       },
       contact: {
@@ -311,11 +314,11 @@ export const TRANSLATIONS = {
         number: '01',
         title: 'About me',
         summary: 'A personal introduction and professional background.',
-        prompt: 'Write a concise introduction in your own words. Focus on your interests, approach, and goals.',
+        prompt: "My name's Kirill. I like playing volleyball, drawing, and coding. I want to try different directions in IT, so I try to choose different elective courses at university. My main approach: Never give up!",
         cards: [
-          { label: 'INTRODUCTION', placeholder: '[Add a short personal introduction]' },
-          { label: 'PROFESSIONAL BACKGROUND', placeholder: '[Add relevant background and experience]' },
-          { label: 'CURRENT FOCUS', placeholder: '[What are you learning or working on?]' }
+          { label: 'INTRODUCTION', placeholder: "I'm a student, and I want to work in IT and earn lots of money." },
+          { label: 'PROFESSIONAL BACKGROUND', placeholder: "I don't have any work experience yet, but I want to gain some." },
+          { label: 'CURRENT FOCUS', placeholder: 'I want to study and explore as many IT fields as I can.' }
         ]
       },
       skills: {
@@ -335,9 +338,9 @@ export const TRANSLATIONS = {
         summary: 'Studies, courses, and academic milestones.',
         prompt: 'List your education in reverse chronological order and add relevant subjects or courses.',
         cards: [
-          { label: 'INSTITUTION', placeholder: '[Add school, college, or university]' },
-          { label: 'PROGRAM / DEGREE', placeholder: '[Add program or qualification]' },
-          { label: 'DATES & DETAILS', placeholder: '[Add dates and relevant coursework]' }
+          { label: 'SCHOOL EDUCATION', placeholder: 'Lyceum with priority on physics and mathematics' },
+          { label: 'UNIVERSITY', placeholder: '3rd-year Bachelor of Information Systems student at KBTU' },
+          { label: 'OTHER COURSES', placeholder: "Cisco Netacad Basics of cybersecurity, 'Huawei HCIA computing V3.0', 'Cisco netacad Networking '" }
         ]
       },
       experience: {
@@ -357,9 +360,10 @@ export const TRANSLATIONS = {
         summary: 'Selected work, project descriptions, and technologies.',
         prompt: 'Feature projects you have contributed to. Include your role and the technologies actually used.',
         cards: [
-          { label: 'PROJECT NAME', placeholder: '[Add project name and concise description]' },
-          { label: 'YOUR CONTRIBUTION', placeholder: '[Describe your role]' },
-          { label: 'TECHNOLOGIES & LINKS', placeholder: '[Add technologies and project URLs]' }
+          { label: 'RSA and Digital Signatures', placeholder: 'Built from scratch.', url: 'https://github.com/Flyli0/RSA-and-Signatures' },
+          { label: 'University system on Java', placeholder: 'Very cool OOP.', url: 'https://github.com/Flyli0/OOP_final_Project' },
+          { label: 'Hashing Algorithms', placeholder: 'Built from scratch.', url: 'https://github.com/Flyli0/Hashing' },
+          { label: 'Algorithms and Data Structures', placeholder: '', url: 'https://github.com/Flyli0/ADS' }
         ]
       },
       contact: {
@@ -415,11 +419,11 @@ export const TRANSLATIONS = {
         number: '01',
         title: 'De me',
         summary: 'Introductio personalis et curriculum professionale.',
-        prompt: 'Te breviter introduce. De studiis, ratione laborandi, propositis narra.',
+        prompt: 'Kirillus appellor. Pila volatica ludere, pingere et programmare mihi placet. Diversas informaticae vias experiri volo; itaque disciplinas optativas diversas in universitate eligere conor. Principium meum praecipuum: Numquam desistere!',
         cards: [
-          { label: 'INTRODUCTIO', placeholder: '[Breve introductionem personalem adde]' },
-          { label: 'CURRICULUM PROFESSIONALE', placeholder: '[Experientiam et curriculum adde]' },
-          { label: 'STUDIA NUNC', placeholder: '[Quid nunc discis aut facis?]' }
+          { label: 'INTRODUCTIO', placeholder: 'Discipulus sum; in campo informaticae laborare et multam pecuniam mereri volo.' },
+          { label: 'CURRICULUM PROFESSIONALE', placeholder: 'Nondum laboris experientiam habeo, sed eam adipisci cupio.' },
+          { label: 'STUDIA NUNC', placeholder: 'Studere et quam plurimas informaticae regiones experiri volo.' }
         ]
       },
       skills: {
@@ -439,9 +443,9 @@ export const TRANSLATIONS = {
         summary: 'Studia, cursus et res academicae memorabiles.',
         prompt: 'Studia a recentissimis incipe et materias vel cursus pertinentes adde.',
         cards: [
-          { label: 'INSTITUTUM', placeholder: '[Scholam, collegium aut universitatem adde]' },
-          { label: 'PROGRAMMA / GRADUS', placeholder: '[Programma aut gradum adde]' },
-          { label: 'TEMPORA ET NOTITIAE', placeholder: '[Tempora et cursus pertinentes adde]' }
+          { label: 'EDUCATIO SCHOLASTICA', placeholder: 'Lyceum in quo physicae et mathematicae studium praecipuum est' },
+          { label: 'UNIVERSITAS', placeholder: 'Anno tertio in baccalaureatu systematum informationis apud KBTU' },
+          { label: 'ALII CURSUS', placeholder: "Cisco Netacad: Fundamenta securitatis cyberneticae, 'Huawei HCIA computing V3.0', 'Cisco netacad Networking '" }
         ]
       },
       experience: {
@@ -461,9 +465,10 @@ export const TRANSLATIONS = {
         summary: 'Opera selecta, descriptiones et technologiae.',
         prompt: 'Opera quibus contulisti ostende. Munus tuum et technologias adhibitas indica.',
         cards: [
-          { label: 'NOMEN OPERIS', placeholder: '[Nomen et descriptionem brevem adde]' },
-          { label: 'CONTRIBUTIO TUA', placeholder: '[Munus tuum describe]' },
-          { label: 'TECHNOLOGIAE ET NEXUS', placeholder: '[Technologias et nexus adde]' }
+          { label: 'RSA and Digital Signatures', placeholder: 'Ab initio effectum.', url: 'https://github.com/Flyli0/RSA-and-Signatures' },
+          { label: 'University system on Java', placeholder: 'Programmatio obiectis ordinata valde praeclara.', url: 'https://github.com/Flyli0/OOP_final_Project' },
+          { label: 'Hashing Algorithms', placeholder: 'Ab initio effectum.', url: 'https://github.com/Flyli0/Hashing' },
+          { label: 'Algorithms and Data Structures', placeholder: '', url: 'https://github.com/Flyli0/ADS' }
         ]
       },
       contact: {

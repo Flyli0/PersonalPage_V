@@ -4,8 +4,65 @@
     <div class="background-image-overlay about-background-overlay"></div>
     <img class="background-character" src="Hero2.png" alt="" />
   </div>
+} @else if (isShowcase) {
+  <div class="background-image showcase-background" aria-hidden="true">
+    <img class="background-pattern" src="starcopyRed.jpg" alt="" />
+    <div class="showcase-black-panel">
+      <img class="showtime-shine showcase-shine showcase-shine-one" src="shine2.png" alt="" />
+      <img class="showtime-shine showcase-shine showcase-shine-two" src="shine2.png" alt="" />
+      <img class="showtime-shine showcase-shine showcase-shine-three" src="shine2.png" alt="" />
+    </div>
+    <img class="showcase-character" src="Hero3.png" alt="" />
+  </div>
 }
 
+@if (isShowcase) {
+  <section class="showcase-section-page" aria-labelledby="showcase-title">
+    <a class="back-link showcase-back-link" routerLink="/">{{ messages().backToHome }}</a>
+    <app-language-switcher class="showcase-language-switcher" />
+    <h1 id="showcase-title">{{ showcaseTitle }}</h1>
+    @if (isSkills) {
+      <ul class="skills-content" aria-label="Skills by category">
+        @for (group of skillGroups; track group.category) {
+          <li><strong>{{ group.category }}:</strong> {{ group.items }}</li>
+        }
+      </ul>
+      <p class="skills-coming-soon">Coming soon</p>
+    }
+    @if (isEducation) {
+      <ul class="education-content" aria-label="Education details">
+        @for (card of content.cards; track card.label) {
+          <li><strong>{{ card.label }}:</strong> {{ card.placeholder }}</li>
+        }
+      </ul>
+    }
+    @if (isExperience) {
+      <p class="experience-coming-soon">COMING SOON</p>
+    }
+    @if (isContact) {
+      <p class="contact-content">
+        <strong>GitHub:</strong>&nbsp;
+        <a href="https://github.com/Flyli0" target="_blank" rel="noopener noreferrer">https://github.com/Flyli0</a>
+      </p>
+    }
+    @if (isPortfolio) {
+      <ul class="portfolio-content" aria-label="Portfolio projects">
+        @for (project of content.cards; track project.label) {
+          <li>
+            @if (project.url) {
+              <a [href]="project.url" target="_blank" rel="noopener noreferrer">{{ project.label }}</a>
+            } @else {
+              <span>{{ project.label }}</span>
+            }
+            @if (project.placeholder) {
+              <p>{{ project.placeholder }}</p>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </section>
+} @else {
 <section
   class="section-page page-shell"
   [class.about-section-page]="isAbout"
@@ -41,3 +98,4 @@
     <p class="showtime-message"><span class="showtime-copy">It's Showtime!<img class="showtime-shine showtime-shine-start" src="shine2.png" alt="" aria-hidden="true" /><img class="showtime-shine showtime-shine-m" src="shine2.png" alt="" aria-hidden="true" /><img class="showtime-shine showtime-shine-t" src="shine2.png" alt="" aria-hidden="true" /></span></p>
   }
 </section>
+}

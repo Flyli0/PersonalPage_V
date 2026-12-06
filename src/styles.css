@@ -34,6 +34,27 @@ body {
   min-height: 100vh;
 }
 
+app-root:has(.showcase-section-page) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+app-root:has(.showcase-section-page) main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+app-root:has(.showcase-section-page) .site-footer {
+  display: none;
+}
+
+app-root:has(.showcase-section-page) .site-header {
+  display: none;
+}
+
 app-home {
   display: block;
   isolation: isolate;
@@ -154,13 +175,14 @@ a:focus-visible {
 }
 
 .showtime-shine {
+  --shine-offset-y: 0%;
   height: auto;
   left: var(--shine-position);
   opacity: 0;
   pointer-events: none;
   position: absolute;
   top: -0.35em;
-  transform: translateX(-50%) scale(0.02);
+  transform: translate(-50%, var(--shine-offset-y)) scale(0.02);
   transform-origin: center;
   width: 0.8em;
 }
@@ -212,6 +234,256 @@ app-home .home-navigation-link:nth-child(4) .home-navigation-word:first-child > 
   font-size: 0.75em;
 }
 
+.showcase-background .showcase-black-panel {
+  background: #000;
+  inset: 3% auto 3% 3%;
+  position: absolute;
+  width: 45%;
+  z-index: 0;
+}
+
+.showcase-background .showcase-character {
+  bottom: 0;
+  height: 100vh;
+  inset: auto 0 0 auto;
+  max-width: min(42vw, 620px);
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0;
+  position: absolute;
+  width: min(42vw, 620px);
+  z-index: 2;
+}
+
+main.transition-idle .showcase-background .showcase-character {
+  animation: showcase-hero-enter 900ms ease-out both;
+}
+
+@keyframes showcase-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-20%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.showcase-background .showcase-black-panel .showcase-shine {
+  --shine-offset-y: -50%;
+  height: auto;
+  width: clamp(2rem, 5.5vw, 4.5rem);
+  z-index: 2;
+}
+
+.showcase-background .showcase-black-panel .showcase-shine-one {
+  --shine-delay: 1650ms;
+  --shine-position: 15.2%;
+  top: 12%;
+}
+
+.showcase-background .showcase-black-panel .showcase-shine-two {
+  --shine-delay: 2400ms;
+  --shine-position: 76%;
+  top: 23%;
+}
+
+.showcase-background .showcase-black-panel .showcase-shine-three {
+  --shine-delay: 3150ms;
+  --shine-position: 44%;
+  top: 74%;
+}
+
+main.transition-idle .showcase-background .showcase-shine {
+  animation: showtime-shine-flash 750ms ease-out var(--shine-delay) both;
+}
+
+.showcase-section-page {
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  width: 100vw;
+  z-index: 1;
+}
+
+.showcase-section-page h1 {
+  color: #fff;
+  font-family: 'Helvetica Now Display', Helvetica, Arial, sans-serif;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-weight: 700;
+  left: 27.5vw;
+  letter-spacing: 0.03em;
+  margin: 0;
+  position: absolute;
+  text-align: center;
+  text-transform: uppercase;
+  top: 10.5vh;
+  transform: translateX(-50%);
+  width: 45vw;
+}
+
+.showcase-section-page .showcase-back-link.back-link {
+  color: #fff;
+  font-size: 1.5rem;
+  left: 5vw;
+  pointer-events: auto;
+  position: absolute;
+  top: 5vh;
+}
+
+.showcase-section-page .showcase-language-switcher {
+  pointer-events: auto;
+  position: absolute;
+  right: clamp(1rem, 3vw, 2rem);
+  top: clamp(0.75rem, 2vh, 1.25rem);
+  z-index: 2;
+}
+
+.showcase-section-page .skills-content,
+.showcase-section-page .education-content,
+.showcase-section-page .portfolio-content {
+  display: grid;
+  gap: clamp(0.35rem, 0.65vh, 0.55rem);
+  left: 5vw;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 18vh;
+  width: 40vw;
+}
+
+.showcase-section-page .skills-content li,
+.showcase-section-page .education-content li {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+  line-height: 1.3;
+}
+
+.showcase-section-page .skills-content strong,
+.showcase-section-page .education-content strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.showcase-section-page .portfolio-content {
+  gap: clamp(0.6rem, 1.1vh, 0.9rem);
+}
+
+.showcase-section-page .portfolio-content li {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.showcase-section-page .portfolio-content a,
+.showcase-section-page .portfolio-content span {
+  color: #fff;
+  font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+  font-weight: 700;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.showcase-section-page .portfolio-content a {
+  pointer-events: auto;
+}
+
+.showcase-section-page .portfolio-content p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(0.7rem, 1vw, 0.875rem);
+  line-height: 1.3;
+  margin: 0.2rem 0 0;
+}
+
+.showcase-section-page .skills-coming-soon {
+  bottom: 7vh;
+  color: var(--gold);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 700;
+  left: 5vw;
+  line-height: 1;
+  margin: 0;
+  position: absolute;
+  text-align: center;
+  white-space: nowrap;
+  width: 40vw;
+}
+
+.showcase-section-page .experience-coming-soon {
+  color: var(--gold);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 700;
+  left: 25.5vw;
+  line-height: 1;
+  margin: 0;
+  position: absolute;
+  text-align: center;
+  top: 50vh;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.showcase-section-page .contact-content {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+  left: 5vw;
+  margin: 0;
+  pointer-events: auto;
+  position: absolute;
+  top: 18vh;
+  width: 40vw;
+}
+
+.showcase-section-page .contact-content strong {
+  color: var(--gold);
+}
+
+.showcase-section-page .contact-content a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .showcase-section-page .showcase-language-switcher .language-switcher {
+    align-items: flex-end;
+    flex-direction: column;
+  }
+
+  .showcase-section-page .showcase-language-switcher .language-switcher button {
+    padding: 0.25rem 0.4rem;
+  }
+
+  .showcase-section-page .skills-content li,
+  .showcase-section-page .education-content li {
+    font-size: clamp(0.5rem, 2.3vw, 0.7rem);
+  }
+
+  .showcase-section-page .portfolio-content {
+    gap: 0.45rem;
+  }
+
+  .showcase-section-page .portfolio-content a,
+  .showcase-section-page .portfolio-content span {
+    font-size: clamp(0.55rem, 2.3vw, 0.75rem);
+  }
+
+  .showcase-section-page .portfolio-content p {
+    font-size: clamp(0.5rem, 1.9vw, 0.65rem);
+  }
+
+  .showcase-section-page .skills-coming-soon {
+    font-size: clamp(1rem, 5vw, 1.8rem);
+  }
+
+  .showcase-section-page .experience-coming-soon {
+    font-size: clamp(1rem, 5vw, 1.8rem);
+  }
+}
+
 main.transition-idle .about-section-page .showtime-message .showtime-shine {
   animation: showtime-shine-flash 750ms ease-out var(--shine-delay) both;
 }
@@ -220,22 +492,32 @@ main.transition-idle .about-section-page .showtime-message .showtime-shine {
   0%,
   15% {
     opacity: 0;
-    transform: translateX(-50%) scale(0.02);
+    transform: translate(-50%, var(--shine-offset-y)) scale(0.02);
   }
 
   45% {
     opacity: 1;
-    transform: translateX(-50%) scale(1.35);
+    transform: translate(-50%, var(--shine-offset-y)) scale(1.35);
   }
 
   100% {
     opacity: 0;
-    transform: translateX(-50%) scale(0);
+    transform: translate(-50%, var(--shine-offset-y)) scale(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   main.transition-idle .about-section-page .showtime-message .showtime-shine {
+    animation: none;
+    opacity: 0;
+  }
+
+  main.transition-idle .showcase-background .showcase-character {
+    animation: none;
+    opacity: 1;
+  }
+
+  main.transition-idle .showcase-background .showcase-shine {
     animation: none;
     opacity: 0;
   }
